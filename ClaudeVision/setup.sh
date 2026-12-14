@@ -45,9 +45,10 @@ prompt_confirm() {
 }
 
 prompt_secret() {
-    echo -ne "  ${LIGHT_ORANGE}▸${RESET} $1 "
+    # Prompt goes to stderr so that $(prompt_secret ...) captures only the typed value
+    echo -ne "  ${LIGHT_ORANGE}▸${RESET} $1 " >&2
     read -rs REPLY
-    echo ""
+    echo "" >&2
     echo "$REPLY"
 }
 
@@ -545,15 +546,31 @@ build_ios() {
         echo -e "         ${DIM}• Hold the button for 15 seconds to power off${RESET}"
         echo -e "         ${DIM}• Press the button to power back on${RESET}"
         echo ""
-        echo -e "  ${WHITE}Meta Developer Portal Setup:${RESET}"
+        echo -e "  ${WHITE}Meta Wearables Developer Center:${RESET}"
         echo ""
-        echo -e "  ${WHITE}Step 7:${RESET} Go to ${CYAN}https://developers.meta.com${RESET}"
-        echo -e "  ${WHITE}Step 8:${RESET} Create a new app → select \"Wearables\""
-        echo -e "  ${WHITE}Step 9:${RESET} In App Configuration → iOS → Add app details:"
-        echo -e "         ${DIM}• Team ID: your Apple Developer Team ID${RESET}"
-        echo -e "         ${DIM}• Bundle ID: ${LIGHT_ORANGE}com.tixarena.lens${RESET}"
-        echo -e "         ${DIM}• Universal link: leave blank${RESET}"
-        echo -e "  ${WHITE}Step 10:${RESET} Create a version and assign to a release channel"
+        echo -e "  ${WHITE}Step 7:${RESET} Open ${CYAN}https://wearables.developer.meta.com${RESET} → project ${LIGHT_ORANGE}TixArena Lens${RESET}"
+        echo -e "  ${WHITE}Step 8:${RESET} Configuration → iOS: Team ID + Bundle ID ${LIGHT_ORANGE}com.tixarena.lens${RESET}, Camera stream ON"
+        echo -e "  ${WHITE}Step 9:${RESET} Copy the ${LIGHT_ORANGE}MetaAppID${RESET} and ${LIGHT_ORANGE}ClientToken${RESET} from \"Application ID\""
+        echo -e "  ${WHITE}Step 10:${RESET} Create a version and assign it to a release channel"
+        echo ""
+        # The Meta IDs are written only into your local copy of Info.plist.
+        # They are never committed: the repository is public.
+        local plist="$SCRIPT_DIR/ios/ClaudeVision/Info.plist"
+        if [[ -f "$plist" ]] && prompt_confirm "Enter the Meta App ID and Client Token now?"; then
+            echo -ne "  ${LIGHT_ORANGE}▸${RESET} MetaAppID (numbers only): "
+            read -r meta_app_id
+            echo -ne "  ${LIGHT_ORANGE}▸${RESET} ClientToken (AR|...|...): "
+            read -rs meta_client_token
+            echo ""
+            if [[ "$meta_app_id" =~ ^[0-9]{6,20}$ ]] && [[ "$meta_client_token" =~ ^AR\|[0-9]{6,20}\|[0-9a-f]{32}$ ]]; then
+                /usr/libexec/PlistBuddy -c "Set :MWDAT:MetaAppID $meta_app_id" "$plist"
+                /usr/libexec/PlistBuddy -c "Set :MWDAT:ClientToken $meta_client_token" "$plist"
+                git -C "$SCRIPT_DIR/.." update-index --skip-worktree "ClaudeVision/ios/ClaudeVision/Info.plist" 2>/dev/null || true
+                print_ok "Meta IDs saved in your local Info.plist (kept out of git)"
+            else
+                print_warn "Those values don't look right — skipped. Edit Info.plist → MWDAT later."
+            fi
+        fi
         echo ""
         echo -e "  ${WHITE}In TixArena Lens:${RESET}"
         echo ""
