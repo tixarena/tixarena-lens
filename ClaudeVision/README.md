@@ -32,6 +32,22 @@
 
 **VisionClaude** turns your iPhone or Meta Ray-Ban Smart Glasses into Claude's eyes and ears. Your phone connects directly to your Claude Code session — speak naturally, and Claude sees what you see, responds with voice, and uses ALL your MCP tools and skills.
 
+> ### 🔒 Fork com correções de segurança (tixarena)
+>
+> Este fork corrige falhas encontradas numa revisão do projeto original:
+>
+> - **Token roubável pela rede:** o token "só do localhost" saía para qualquer um no mesmo Wi-Fi com um cabeçalho falso. Agora o painel, o token e o IP só abrem no próprio Mac (endereço real + proteção contra DNS rebinding).
+> - **Gravação de arquivos fora da pasta:** o campo `source` do upload virava parte do caminho do arquivo e permitia sobrescrever, por exemplo, `~/.claude/settings.json`. Agora o nome do arquivo é gerado pelo servidor.
+> - **iMessage removido:** o endpoint `/send-sms` mandava mensagens pelo seu Apple ID e tinha injeção de AppleScript.
+> - **Modo gateway:** a chave agora é obrigatória (gerada automaticamente) e o CORS aberto foi removido.
+> - **Áudios das respostas:** exigem token, têm nomes aleatórios e são apagados depois de 1 hora.
+> - **Configuração do autor removida:** `.claude/settings.local.json` (68 comandos pré-aprovados) e `.mcp.json` com caminhos do Mac dele.
+> - **Permissões:** `.claude/settings.json` aprova só as respostas para o celular e desativa o modo sem confirmação.
+> - **Instruções ao Claude:** texto visto pela câmera é tratado como dado, nunca como ordem; ações que enviam, apagam ou pagam pedem confirmação por voz.
+> - **App iOS:** token e chave da ElevenLabs no Keychain; use o seu próprio Meta App ID.
+>
+> Use num Wi-Fi de confiança, ou defina `VISIONCLAUDE_BIND` com o IP do Tailscale para só os seus aparelhos acessarem.
+
 ```
 iPhone/Glasses  ──→  Channel Plugin  ──→  Claude Code (Opus)
   (camera+voice)     (WebSocket)          ALL your MCP tools
@@ -148,36 +164,28 @@ Point your camera at something and say *"What am I looking at?"* — Claude desc
 - **Shared secret token** — auto-generated, required for all connections
 - Token stored at `~/.claude/channels/visionclaude/.channel-token` (owner-only permissions)
 - Health endpoint is public; everything else requires auth
-- Override with `VISIONCLAUDE_TOKEN=your-custom-token` env var
+- Dashboard, token and IP endpoints only answer requests from the Mac itself
+- Override with `VISIONCLAUDE_TOKEN=your-custom-token` env var (minimum 24 characters)
+- Restrict the listening interface with `VISIONCLAUDE_BIND` (e.g. your Tailscale IP)
 
-### Auto-Approve Permissions
+### Permissions
 
-By default, Claude Code prompts for approval on every action from the phone. Choose your comfort level:
+This fork ships a `.claude/settings.json` that pre-approves **only** the replies to your phone:
 
-**Replies only** (safest) — add to `.claude/settings.local.json`:
 ```json
 {
   "permissions": {
     "allow": [
       "mcp__visionclaude__reply",
       "mcp__visionclaude__edit_message",
-      "Read(~/.claude/channels/visionclaude/**)"
-    ]
+      "Read(~/.claude/channels/visionclaude/inbox/**)"
+    ],
+    "disableBypassPermissionsMode": "disable"
   }
 }
 ```
 
-**All VisionClaude tools** (convenient):
-```bash
-claude --dangerously-load-development-channels "server:visionclaude" \
-  --allowedTools "mcp__visionclaude__*"
-```
-
-**Full hands-free** (use with care — skips ALL prompts):
-```bash
-claude --dangerously-load-development-channels "server:visionclaude" \
-  -p bypassPermissions
-```
+Every other tool (email, files, payments…) still asks you before it runs. Bypass mode is disabled on purpose: Claude reads any text the camera sees, and a sign or a screen could try to give it orders.
 
 ---
 
@@ -191,7 +199,9 @@ cp .env.example .env        # Add your ANTHROPIC_API_KEY
 npm install && npm run build && npm start
 ```
 
-Gateway Mode auto-discovers MCP servers from your Claude Desktop config and skills from your local repos. It uses the Claude API directly instead of going through Claude Code.
+Gateway Mode auto-discovers MCP servers from your Claude Desktop config. It uses the Claude API directly instead of going through Claude Code.
+
+**Gateway key (required):** set `GATEWAY_API_KEY` in `.env` (24+ characters), or let the gateway generate one on first run in `~/.claude/channels/visionclaude/.gateway-key`. Put that key in the iOS app's *Channel Token* field. Extra skill folders: `VISIONCLAUDE_SKILL_PATHS=/path/a:/path/b`.
 
 ### Adding MCP Servers (Gateway Mode)
 
@@ -214,8 +224,8 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "paysponge": {
-      "url": "https://api.wallet.paysponge.com/mcp",
+    "my-remote-server": {
+      "url": "https://example.com/mcp",
       "headers": { "Authorization": "Bearer your-api-key" }
     }
   }
@@ -232,6 +242,7 @@ Restart the gateway after changes: `lsof -ti:18790 | xargs kill -9 && npm start`
 2. **Developer Mode**: Meta AI → Settings → your glasses → Developer Mode → ON
 3. Restart glasses (hold button 15s to power off, press to power on)
 4. Register at [developers.meta.com](https://developers.meta.com): Create app → Wearables → iOS config (Team ID + Bundle ID `com.claudevision.app`) → create version → assign to release channel
+   - Copy **your own** Meta App ID and Client Token into `ClaudeVision/ios/ClaudeVision/Info.plist` (`MWDAT` → `MetaAppID` / `ClientToken`). This fork ships placeholders instead of the original author's app.
 5. In VisionClaude: Settings → **Connect Glasses via Meta AI** → Approve
 6. Switch camera source to **Meta Ray-Ban**
 

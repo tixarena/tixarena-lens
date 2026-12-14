@@ -118,8 +118,15 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
                 let replyText = json["text"] as? String ?? ""
                 let audioUrl = json["audio_url"] as? String
                 let fullAudioUrl: String?
-                if let audioPath = audioUrl {
-                    fullAudioUrl = "http://\(self.config.gatewayHost):\(self.config.gatewayPort)\(audioPath)"
+                // Audio files now require the token, and we only fetch from our own /files/ path
+                if let audioPath = audioUrl, audioPath.hasPrefix("/files/") {
+                    var comps = URLComponents()
+                    comps.scheme = "http"
+                    comps.host = self.config.gatewayHost
+                    comps.port = self.config.gatewayPort
+                    comps.path = audioPath
+                    comps.queryItems = [URLQueryItem(name: "token", value: self.config.channelToken)]
+                    fullAudioUrl = comps.url?.absoluteString
                 } else {
                     fullAudioUrl = nil
                 }
@@ -215,6 +222,10 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
         var urlRequest = URLRequest(url: config.chatURL)
         urlRequest.httpMethod = "POST"
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        // Gateway mode now requires its key; we reuse the Channel Token field for it
+        if !config.channelToken.isEmpty {
+            urlRequest.setValue(config.channelToken, forHTTPHeaderField: "X-Gateway-Key")
+        }
         urlRequest.timeoutInterval = 60
         urlRequest.httpBody = try JSONEncoder().encode(request)
 

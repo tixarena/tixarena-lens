@@ -61,3 +61,8 @@ npm-debug.log*
 # Temporary
 tmp/
 *.tmp
+
+# Local, per-machine files (never commit: they can carry paths, keys or pre-approved permissions)
+.mcp.json
+.claude/settings.local.json
+ClaudeVision/start.sh

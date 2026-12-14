@@ -315,10 +315,12 @@ configure_api_key() {
     fi
 
     # Write .env
-    cat > "$SCRIPT_DIR/server/.env" << EOF
+    ( umask 077; cat > "$SCRIPT_DIR/server/.env" << EOF
 ANTHROPIC_API_KEY=${api_key}
 PORT=18790
 EOF
+    )
+    chmod 600 "$SCRIPT_DIR/server/.env"
 
     print_ok "API key saved to server/.env"
 }
@@ -491,7 +493,7 @@ build_ios() {
 
     # Update the default hostname in ClaudeConfig.swift
     if [[ -f "$SCRIPT_DIR/ios/ClaudeVision/Models/ClaudeConfig.swift" ]]; then
-        sed -i '' "s/MR-DULA-SOLUTIONS.local/${hostname}.local/g" "$SCRIPT_DIR/ios/ClaudeVision/Models/ClaudeConfig.swift" 2>/dev/null || true
+        sed -i '' "s/your-mac.local/${hostname}.local/g" "$SCRIPT_DIR/ios/ClaudeVision/Models/ClaudeConfig.swift" 2>/dev/null || true
         print_ok "Updated default gateway host in ClaudeConfig.swift"
     fi
 
@@ -700,8 +702,6 @@ MCPEOF
     echo ""
     echo -e "  ${LIGHT_ORANGE}4.${RESET} Tap Connect → green status = ready!"
     echo ""
-    echo -e "  ${DIM}You can also send setup info to your phone via iMessage${RESET}"
-    echo -e "  ${DIM}directly from the dashboard — no manual copy needed.${RESET}"
     echo ""
 }
 
@@ -732,8 +732,12 @@ show_summary() {
     echo ""
     echo -e "  ${WHITE}3. Copy Token + IP from dashboard → paste into iOS app Settings${RESET}"
     echo ""
-    echo -e "  ${WHITE}4. For hands-free (no permission prompts):${RESET}"
-    echo -e "    ${CYAN}claude --dangerously-load-development-channels \"server:visionclaude\" -p bypassPermissions${RESET}"
+    echo -e "  ${WHITE}4. Permissions:${RESET}"
+    echo -e "    ${DIM}Replies to the phone are pre-approved in .claude/settings.json.${RESET}"
+    echo -e "    ${DIM}Every other tool still asks you first. Never use bypass mode with a camera:${RESET}"
+    echo -e "    ${DIM}text Claude sees in the world could steer it.${RESET}"
+    echo ""
+    echo -e "  ${WHITE}5. Use it only on a Wi-Fi you trust${RESET} ${DIM}(or set VISIONCLAUDE_BIND to your Tailscale IP).${RESET}"
     echo ""
     echo -e "  ${DIM}  Note: Requires .mcp.json in your project directory with the${RESET}"
     echo -e "  ${DIM}  visionclaude MCP server configured. See README for details.${RESET}"
@@ -777,7 +781,6 @@ show_summary() {
     echo -e "    ${DIM}• Tap-to-interrupt Claude mid-sentence${RESET}"
     echo -e "    ${DIM}• Hands-free Bluetooth mic via Ray-Ban glasses${RESET}"
     echo -e "    ${DIM}• Custom modes with your own system prompts${RESET}"
-    echo -e "    ${DIM}• iMessage setup info from Mac dashboard${RESET}"
     echo ""
     echo -e "  ${GRAY}─────────────────────────────────────────────────────────${RESET}"
     echo -e "  ${DIM}  Built by ${LIGHT_ORANGE}@mrdulasolutions${RESET}  ${DIM}•${RESET}  ${DIM}${CYAN}github.com/mrdulasolutions/visionclaude${RESET}"

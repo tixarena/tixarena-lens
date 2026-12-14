@@ -1,30 +1,62 @@
 import type { Request, Response, NextFunction } from "express";
+import { randomBytes, timingSafeEqual } from "crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "fs";
+import { homedir } from "os";
+import { join } from "path";
 import { c } from "./console-theme.js";
 
 // ── Gateway Auth Middleware ──────────────────────────────────────────
-// Optional API key auth. If GATEWAY_API_KEY is set in .env, all
-// non-health endpoints require it via X-Gateway-Key header.
-// If not set, all requests are allowed (localhost-only use).
+// The key is MANDATORY. The original version let anyone on the network (and
+// any website open in your browser) use all your MCP tools when no key was set.
+// Key source: GATEWAY_API_KEY in .env, otherwise one is generated on first run
+// and saved to ~/.claude/channels/visionclaude/.gateway-key (owner-only).
+
+function loadOrCreateGatewayKey(): string {
+  const fromEnv = process.env.GATEWAY_API_KEY || "";
+  if (fromEnv) {
+    if (fromEnv.length < 24) {
+      console.error(c.error("GATEWAY_API_KEY is too short (minimum 24 characters). Refusing to start."));
+      process.exit(1);
+    }
+    return fromEnv;
+  }
+  const dir = join(homedir(), ".claude", "channels", "visionclaude");
+  const file = join(dir, ".gateway-key");
+  try {
+    const existing = readFileSync(file, "utf8").trim();
+    if (existing.length >= 24) return existing;
+  } catch {}
+  const key = randomBytes(24).toString("hex");
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  writeFileSync(file, key, { mode: 0o600 });
+  console.log(c.warn(`[Auth] Generated a gateway key in ${file} — put it in the iOS app (Channel Token field).`));
+  return key;
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  return ab.length === bb.length && timingSafeEqual(ab, bb);
+}
+
+export const GATEWAY_KEY = loadOrCreateGatewayKey();
+
+export function hasValidGatewayKey(req: Request): boolean {
+  const header = req.headers["x-gateway-key"];
+  if (typeof header === "string" && safeEqual(header, GATEWAY_KEY)) return true;
+  const auth = req.headers["authorization"];
+  return typeof auth === "string" && auth.startsWith("Bearer ") && safeEqual(auth.slice(7), GATEWAY_KEY);
+}
 
 export function gatewayAuth() {
-  const gatewayKey = process.env.GATEWAY_API_KEY || "";
-
   return (req: Request, res: Response, next: NextFunction): void => {
-    // Health endpoint is always public
+    // Health endpoint is public, but only returns details to authenticated callers
     if (req.path === "/health" || req.path === "/") {
       next();
       return;
     }
 
-    // If no key configured, allow all (localhost mode)
-    if (!gatewayKey) {
-      next();
-      return;
-    }
-
-    // Check header
-    const provided = req.headers["x-gateway-key"] as string;
-    if (provided === gatewayKey) {
+    if (hasValidGatewayKey(req)) {
       next();
       return;
     }

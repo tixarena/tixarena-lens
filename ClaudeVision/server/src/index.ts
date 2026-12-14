@@ -1,6 +1,5 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
 import { MCPManager } from "./mcp-manager.js";
 import { ClaudeClient } from "./claude-client.js";
 import { ConversationStore } from "./conversation.js";
@@ -70,8 +69,10 @@ async function main() {
 
   // ── Express app ──
   const app = express();
-  app.use(cors());
-  app.use(express.json({ limit: "50mb" }));
+  // No CORS: the iOS app is not a browser, and allowing every origin let any
+  // website you visited drive this gateway.
+  app.disable("x-powered-by");
+  app.use(express.json({ limit: "20mb" }));
 
   // ── Security middleware ──
   app.use(gatewayAuth());    // Optional API key auth (set GATEWAY_API_KEY in .env)
@@ -105,7 +106,9 @@ async function main() {
   });
 
   // ── Start server ──
-  const server = app.listen(PORT, "0.0.0.0", () => {
+  // 0.0.0.0 = whole LAN. Set VISIONCLAUDE_BIND to your Tailscale IP to restrict.
+  const bindHost = process.env.VISIONCLAUDE_BIND || "0.0.0.0";
+  const server = app.listen(PORT, bindHost, () => {
     const mcpServers = mcpManager.getServerNames();
     const toolCount = mcpManager.getToolsForClaude().length;
     showServerInfo(PORT, mcpServers.length, toolCount, skillLoader.count);

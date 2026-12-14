@@ -24,11 +24,13 @@ const SKILL_SEARCH_PATHS = [
   // ── Claude scheduled tasks ──
   path.join(HOME, ".claude", "scheduled-tasks"),
 
-  // ── User's Desktop repos (where custom skills live) ──
-  path.join(HOME, "Desktop", "Claude Repo"),
-  path.join(HOME, "Desktop", "Cursor Repo"),
-  path.join(HOME, "Desktop", "ExChek Client Repos"),
-  path.join(HOME, "Desktop", "Agentpaytest"),
+  // ── Extra folders you choose (colon-separated), e.g.
+  //    VISIONCLAUDE_SKILL_PATHS=/Users/me/skills:/Users/me/more-skills
+  //    (The original scanned the author's own Desktop folders.)
+  ...(process.env.VISIONCLAUDE_SKILL_PATHS || "")
+    .split(":")
+    .map((p) => p.trim())
+    .filter(Boolean),
 ];
 
 /**
