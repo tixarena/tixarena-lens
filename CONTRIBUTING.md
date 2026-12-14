@@ -1,14 +1,14 @@
-# Contributing to VisionClaude
+# Contributing to TixArena Lens
 
-Thanks for your interest in contributing to VisionClaude! This guide will help you get started.
+Thanks for your interest in contributing to TixArena Lens! This guide will help you get started.
 
 ## Getting Started
 
 1. **Fork** the repository on GitHub
 2. **Clone** your fork locally:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/visionclaude.git
-   cd visionclaude/ClaudeVision
+   git clone https://github.com/YOUR-USERNAME/tixarena-lens.git
+   cd tixarena-lens/ClaudeVision
    ```
 3. **Run the setup** to install dependencies:
    ```bash
@@ -137,4 +137,4 @@ By contributing, you agree that your contributions will be licensed under the MI
 
 ---
 
-Questions? Open an issue or reach out to [@mrdulasolutions](https://github.com/mrdulasolutions).
+Questions? Open an issue or reach out to [@tixarena](https://github.com/tixarena).

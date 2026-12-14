@@ -162,7 +162,7 @@ export class MCPManager {
         c.label("[MCP]") + c.dim(` "${name}" trying StreamableHTTP → ${config.url}`)
       );
       const client = new Client(
-        { name: "visionclaude-gateway", version: "1.0.0" },
+        { name: "tixarena-lens-gateway", version: "1.0.0" },
         { capabilities: {} }
       );
       const transport = new StreamableHTTPClientTransport(url, {
@@ -181,7 +181,7 @@ export class MCPManager {
 
       try {
         const client = new Client(
-          { name: "visionclaude-gateway", version: "1.0.0" },
+          { name: "tixarena-lens-gateway", version: "1.0.0" },
           { capabilities: {} }
         );
         const sseTransport = new SSEClientTransport(url, {
@@ -207,7 +207,7 @@ export class MCPManager {
     config: MCPServerConfig
   ): Promise<Client> {
     const client = new Client(
-      { name: "visionclaude-gateway", version: "1.0.0" },
+      { name: "tixarena-lens-gateway", version: "1.0.0" },
       { capabilities: {} }
     );
     const transport = new StdioClientTransport({

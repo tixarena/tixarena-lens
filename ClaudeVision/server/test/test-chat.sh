@@ -1,5 +1,5 @@
 #!/bin/bash
-# VisionClaude Gateway test scripts
+# TixArena Lens Gateway test scripts
 
 BASE_URL="${1:-http://localhost:18790}"
 

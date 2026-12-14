@@ -1,25 +1,7 @@
-<h1 align="center">
-<pre>
-<span style="color:#FF9500">██╗   ██╗██╗███████╗██╗ ██████╗ ███╗   ██╗</span>
-<span style="color:#FF9500">██║   ██║██║██╔════╝██║██╔═══██╗████╗  ██║</span>
-<span style="color:#CC7700">██║   ██║██║███████╗██║██║   ██║██╔██╗ ██║</span>
-<span style="color:#CC7700">╚██╗ ██╔╝██║╚════██║██║██║   ██║██║╚██╗██║</span>
-<span style="color:#FFB74D"> ╚████╔╝ ██║███████║██║╚██████╔╝██║ ╚████║</span>
-<span style="color:#FFB74D">  ╚═══╝  ╚═╝╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝</span>
+<h1 align="center">tix<b>arena</b> <span style="color:#ec4899">lens</span></h1>
 
-<span style="color:#FF9500"> ██████╗██╗      █████╗ ██╗   ██╗██████╗ ███████╗</span>
-<span style="color:#FF9500">██╔════╝██║     ██╔══██╗██║   ██║██╔══██╗██╔════╝</span>
-<span style="color:#CC7700">██║     ██║     ███████║██║   ██║██║  ██║█████╗  </span>
-<span style="color:#CC7700">██║     ██║     ██╔══██║██║   ██║██║  ██║██╔══╝  </span>
-<span style="color:#FFB74D">╚██████╗███████╗██║  ██║╚██████╔╝██████╔╝███████╗</span>
-<span style="color:#FFB74D"> ╚═════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝</span>
-</pre>
-</h1>
+<p align="center"><b>Eventos e lugares do TixArena nos seus óculos Meta Ray-Ban e no iPhone.</b><br>Baseado no <a href="https://github.com/mrdulasolutions/visionclaude">VisionClaude</a> de @mrdulasolutions (licença MIT).</p>
 
-<p align="center">
-<b>Let Claude see the world through your eyes</b><br>
-<sub>Built by <a href="https://github.com/mrdulasolutions">@mrdulasolutions</a></sub>
-</p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Channel_Mode-Claude_Code_Direct-FF9500?style=flat-square&logo=anthropic&logoColor=white" />
@@ -30,7 +12,7 @@
 
 ---
 
-**VisionClaude** turns your iPhone or Meta Ray-Ban Smart Glasses into Claude's eyes and ears. Your phone connects directly to your Claude Code session — speak naturally, and Claude sees what you see, responds with voice, and uses ALL your MCP tools and skills.
+**TixArena Lens** turns your iPhone or Meta Ray-Ban Smart Glasses into Claude's eyes and ears. Your phone connects directly to your Claude Code session — speak naturally, and Claude sees what you see, responds with voice, and uses ALL your MCP tools and skills.
 
 > ### 🔒 Fork com correções de segurança (tixarena)
 >
@@ -46,7 +28,7 @@
 > - **Instruções ao Claude:** texto visto pela câmera é tratado como dado, nunca como ordem; ações que enviam, apagam ou pagam pedem confirmação por voz.
 > - **App iOS:** token e chave da ElevenLabs no Keychain; use o seu próprio Meta App ID.
 >
-> Use num Wi-Fi de confiança, ou defina `VISIONCLAUDE_BIND` com o IP do Tailscale para só os seus aparelhos acessarem.
+> Use num Wi-Fi de confiança, ou defina `TIXARENA_LENS_BIND` com o IP do Tailscale para só os seus aparelhos acessarem.
 
 ```
 iPhone/Glasses  ──→  Channel Plugin  ──→  Claude Code (Opus)
@@ -71,27 +53,27 @@ iPhone/Glasses  ──→  Channel Plugin  ──→  Claude Code (Opus)
 ### Step 1: Clone and Setup
 
 ```bash
-git clone https://github.com/mrdulasolutions/visionclaude.git
-cd visionclaude/ClaudeVision
+git clone https://github.com/tixarena/tixarena-lens.git
+cd tixarena-lens/ClaudeVision
 ./setup.sh
 ```
 
 The interactive installer handles dependencies, API keys, and Xcode project generation:
 
 <p align="center">
-<img src="ClaudeVision/docs/images/setup-screenshot.png" alt="VisionClaude Setup" width="500" />
+<img src="ClaudeVision/docs/images/setup-screenshot.png" alt="TixArena Lens Setup" width="500" />
 </p>
 
 ### Step 2: Start the Channel
 
-Add VisionClaude as an MCP server in your project's `.mcp.json`:
+Add TixArena Lens as an MCP server in your project's `.mcp.json`:
 
 ```json
 {
   "mcpServers": {
-    "visionclaude": {
+    "tixarena-lens": {
       "command": "bun",
-      "args": ["run", "/path/to/visionclaude/ClaudeVision/channel/server.ts"]
+      "args": ["run", "/path/to/tixarena-lens/ClaudeVision/channel/server.ts"]
     }
   }
 }
@@ -100,7 +82,7 @@ Add VisionClaude as an MCP server in your project's `.mcp.json`:
 Then launch Claude Code with the channel enabled:
 
 ```bash
-claude --dangerously-load-development-channels "server:visionclaude"
+claude --dangerously-load-development-channels "server:tixarena-lens"
 ```
 
 ### Step 3: Get Your Token
@@ -115,7 +97,7 @@ You'll see your **Channel Token**, your **Mac's IP address**, and copy buttons f
 
 ### Step 4: Connect Your Phone
 
-Open the VisionClaude app on your iPhone, go to **Settings**, and enter:
+Open the TixArena Lens app on your iPhone, go to **Settings**, and enter:
 
 | Setting | Value |
 |---|---|
@@ -149,7 +131,7 @@ Point your camera at something and say *"What am I looking at?"* — Claude desc
 ### Channel Dashboard (http://localhost:18790)
 
 <p align="center">
-<img src="ClaudeVision/docs/images/dashboard-screenshot.png" alt="VisionClaude Dashboard" width="500" />
+<img src="ClaudeVision/docs/images/dashboard-screenshot.png" alt="TixArena Lens Dashboard" width="500" />
 </p>
 
 - Retro terminal UI with live status monitoring
@@ -162,11 +144,11 @@ Point your camera at something and say *"What am I looking at?"* — Claude desc
 
 ### Security
 - **Shared secret token** — auto-generated, required for all connections
-- Token stored at `~/.claude/channels/visionclaude/.channel-token` (owner-only permissions)
+- Token stored at `~/.claude/channels/tixarena-lens/.channel-token` (owner-only permissions)
 - Health endpoint is public; everything else requires auth
 - Dashboard, token and IP endpoints only answer requests from the Mac itself
-- Override with `VISIONCLAUDE_TOKEN=your-custom-token` env var (minimum 24 characters)
-- Restrict the listening interface with `VISIONCLAUDE_BIND` (e.g. your Tailscale IP)
+- Override with `TIXARENA_LENS_TOKEN=your-custom-token` env var (minimum 24 characters)
+- Restrict the listening interface with `TIXARENA_LENS_BIND` (e.g. your Tailscale IP)
 
 ### Permissions
 
@@ -176,9 +158,9 @@ This fork ships a `.claude/settings.json` that pre-approves **only** the replies
 {
   "permissions": {
     "allow": [
-      "mcp__visionclaude__reply",
-      "mcp__visionclaude__edit_message",
-      "Read(~/.claude/channels/visionclaude/inbox/**)"
+      "mcp__tixarena-lens__reply",
+      "mcp__tixarena-lens__edit_message",
+      "Read(~/.claude/channels/tixarena-lens/inbox/**)"
     ],
     "disableBypassPermissionsMode": "disable"
   }
@@ -201,7 +183,7 @@ npm install && npm run build && npm start
 
 Gateway Mode auto-discovers MCP servers from your Claude Desktop config. It uses the Claude API directly instead of going through Claude Code.
 
-**Gateway key (required):** set `GATEWAY_API_KEY` in `.env` (24+ characters), or let the gateway generate one on first run in `~/.claude/channels/visionclaude/.gateway-key`. Put that key in the iOS app's *Channel Token* field. Extra skill folders: `VISIONCLAUDE_SKILL_PATHS=/path/a:/path/b`.
+**Gateway key (required):** set `GATEWAY_API_KEY` in `.env` (24+ characters), or let the gateway generate one on first run in `~/.claude/channels/tixarena-lens/.gateway-key`. Put that key in the iOS app's *Channel Token* field. Extra skill folders: `TIXARENA_LENS_SKILL_PATHS=/path/a:/path/b`.
 
 ### Adding MCP Servers (Gateway Mode)
 
@@ -241,9 +223,9 @@ Restart the gateway after changes: `lsof -ti:18790 | xargs kill -9 && npm start`
 1. Install **Meta AI** app → pair glasses via Bluetooth
 2. **Developer Mode**: Meta AI → Settings → your glasses → Developer Mode → ON
 3. Restart glasses (hold button 15s to power off, press to power on)
-4. Register at [developers.meta.com](https://developers.meta.com): Create app → Wearables → iOS config (Team ID + Bundle ID `com.claudevision.app`) → create version → assign to release channel
+4. Register at [developers.meta.com](https://developers.meta.com): Create app → Wearables → iOS config (Team ID + Bundle ID `com.tixarena.lens`) → create version → assign to release channel
    - Copy **your own** Meta App ID and Client Token into `ClaudeVision/ios/ClaudeVision/Info.plist` (`MWDAT` → `MetaAppID` / `ClientToken`). This fork ships placeholders instead of the original author's app.
-5. In VisionClaude: Settings → **Connect Glasses via Meta AI** → Approve
+5. In TixArena Lens: Settings → **Connect Glasses via Meta AI** → Approve
 6. Switch camera source to **Meta Ray-Ban**
 
 The DAT SDK is included via SPM from [facebook/meta-wearables-dat-ios](https://github.com/facebook/meta-wearables-dat-ios).

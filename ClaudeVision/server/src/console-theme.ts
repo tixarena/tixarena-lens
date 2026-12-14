@@ -1,5 +1,5 @@
 // ── Anthropic Orange Console Theme ──────────────────────────────────
-// Terminal colors matching the VisionClaude brand
+// Terminal colors for TixArena Lens
 
 const ORANGE = "\x1b[38;2;255;149;0m";
 const DARK_ORANGE = "\x1b[38;2;204;119;0m";
@@ -40,24 +40,12 @@ export const c = {
 export function showBanner(): void {
   const lines = [
     "",
-    `${ORANGE}   ██╗   ██╗██╗███████╗██╗ ██████╗ ███╗   ██╗${RESET}`,
-    `${ORANGE}   ██║   ██║██║██╔════╝██║██╔═══██╗████╗  ██║${RESET}`,
-    `${DARK_ORANGE}   ██║   ██║██║███████╗██║██║   ██║██╔██╗ ██║${RESET}`,
-    `${DARK_ORANGE}   ╚██╗ ██╔╝██║╚════██║██║██║   ██║██║╚██╗██║${RESET}`,
-    `${LIGHT_ORANGE}    ╚████╔╝ ██║███████║██║╚██████╔╝██║ ╚████║${RESET}`,
-    `${LIGHT_ORANGE}     ╚═══╝  ╚═╝╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝${RESET}`,
-    "",
-    `${ORANGE}    ██████╗██╗      █████╗ ██╗   ██╗██████╗ ███████╗${RESET}`,
-    `${ORANGE}   ██╔════╝██║     ██╔══██╗██║   ██║██╔══██╗██╔════╝${RESET}`,
-    `${DARK_ORANGE}   ██║     ██║     ███████║██║   ██║██║  ██║█████╗  ${RESET}`,
-    `${DARK_ORANGE}   ██║     ██║     ██╔══██║██║   ██║██║  ██║██╔══╝  ${RESET}`,
-    `${LIGHT_ORANGE}   ╚██████╗███████╗██║  ██║╚██████╔╝██████╔╝███████╗${RESET}`,
-    `${LIGHT_ORANGE}    ╚═════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝${RESET}`,
+    `   \x1b[2mtix\x1b[0m\x1b[1marena\x1b[0m \x1b[38;2;236;72;153mlens\x1b[0m  ${GRAY}gateway${RESET}`,
     "",
     `${GRAY}   ─────────────────────────────────────────────${RESET}`,
-    `${WHITE}    Let Claude see the world through your eyes${RESET}`,
+    `${WHITE}    TixArena events and places, in your glasses${RESET}`,
     `${GRAY}   ─────────────────────────────────────────────${RESET}`,
-    `${DIM}         github.com/mrdulasolutions/visionclaude${RESET}`,
+    `${DIM}    github.com/tixarena/tixarena-lens · based on VisionClaude (MIT)${RESET}`,
     "",
   ];
 

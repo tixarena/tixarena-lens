@@ -106,8 +106,8 @@ async function main() {
   });
 
   // ── Start server ──
-  // 0.0.0.0 = whole LAN. Set VISIONCLAUDE_BIND to your Tailscale IP to restrict.
-  const bindHost = process.env.VISIONCLAUDE_BIND || "0.0.0.0";
+  // 0.0.0.0 = whole LAN. Set TIXARENA_LENS_BIND to your Tailscale IP to restrict.
+  const bindHost = process.env.TIXARENA_LENS_BIND || "0.0.0.0";
   const server = app.listen(PORT, bindHost, () => {
     const mcpServers = mcpManager.getServerNames();
     const toolCount = mcpManager.getToolsForClaude().length;
@@ -116,7 +116,7 @@ async function main() {
 
   // ── Graceful shutdown ──
   const shutdown = async () => {
-    console.log(c.orange("\n   ▸ Shutting down VisionClaude Gateway..."));
+    console.log(c.orange("\n   ▸ Shutting down TixArena Lens Gateway..."));
     conversations.destroy();
     await mcpManager.shutdown();
     server.close(() => {

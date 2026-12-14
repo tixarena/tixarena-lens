@@ -9,7 +9,7 @@ import { c } from "./console-theme.js";
 // The key is MANDATORY. The original version let anyone on the network (and
 // any website open in your browser) use all your MCP tools when no key was set.
 // Key source: GATEWAY_API_KEY in .env, otherwise one is generated on first run
-// and saved to ~/.claude/channels/visionclaude/.gateway-key (owner-only).
+// and saved to ~/.claude/channels/tixarena-lens/.gateway-key (owner-only).
 
 function loadOrCreateGatewayKey(): string {
   const fromEnv = process.env.GATEWAY_API_KEY || "";
@@ -20,7 +20,7 @@ function loadOrCreateGatewayKey(): string {
     }
     return fromEnv;
   }
-  const dir = join(homedir(), ".claude", "channels", "visionclaude");
+  const dir = join(homedir(), ".claude", "channels", "tixarena-lens");
   const file = join(dir, ".gateway-key");
   try {
     const existing = readFileSync(file, "utf8").trim();

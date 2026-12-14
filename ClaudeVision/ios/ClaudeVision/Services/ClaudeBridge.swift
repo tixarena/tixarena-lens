@@ -184,7 +184,7 @@ class ClaudeBridge: NSObject, ObservableObject, URLSessionWebSocketDelegate {
             request.setValue("Bearer \(config.channelToken)", forHTTPHeaderField: "Authorization")
         }
 
-        let boundary = "VisionClaude-\(UUID().uuidString)"
+        let boundary = "TixArenaLens-\(UUID().uuidString)"
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
 
         var body = Data()

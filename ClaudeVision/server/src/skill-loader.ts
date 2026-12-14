@@ -13,7 +13,7 @@ export interface Skill {
 const HOME = process.env.HOME || "~";
 
 const SKILL_SEARCH_PATHS = [
-  // ── VisionClaude's own skills ──
+  // ── TixArena Lens's own skills ──
   path.join(process.cwd(), "..", "skills"),
   path.join(process.cwd(), "skills"),
 
@@ -25,9 +25,9 @@ const SKILL_SEARCH_PATHS = [
   path.join(HOME, ".claude", "scheduled-tasks"),
 
   // ── Extra folders you choose (colon-separated), e.g.
-  //    VISIONCLAUDE_SKILL_PATHS=/Users/me/skills:/Users/me/more-skills
+  //    TIXARENA_LENS_SKILL_PATHS=/Users/me/skills:/Users/me/more-skills
   //    (The original scanned the author's own Desktop folders.)
-  ...(process.env.VISIONCLAUDE_SKILL_PATHS || "")
+  ...(process.env.TIXARENA_LENS_SKILL_PATHS || "")
     .split(":")
     .map((p) => p.trim())
     .filter(Boolean),

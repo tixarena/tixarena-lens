@@ -1,6 +1,6 @@
 #!/bin/bash
 # ═══════════════════════════════════════════════════════════════════════
-# VisionClaude Setup — Interactive installer for the VisionClaude system
+# TixArena Lens Setup — Interactive installer for the TixArena Lens system
 # ═══════════════════════════════════════════════════════════════════════
 
 set -e
@@ -69,32 +69,17 @@ spin() {
 # ── ASCII Logo ──────────────────────────────────────────────────────────
 show_logo() {
     echo ""
-    echo -e "${ORANGE}       ██╗   ██╗██╗███████╗██╗ ██████╗ ███╗   ██╗${RESET}"
-    echo -e "${ORANGE}       ██║   ██║██║██╔════╝██║██╔═══██╗████╗  ██║${RESET}"
-    echo -e "${DARK_ORANGE}       ██║   ██║██║███████╗██║██║   ██║██╔██╗ ██║${RESET}"
-    echo -e "${DARK_ORANGE}       ╚██╗ ██╔╝██║╚════██║██║██║   ██║██║╚██╗██║${RESET}"
-    echo -e "${LIGHT_ORANGE}        ╚████╔╝ ██║███████║██║╚██████╔╝██║ ╚████║${RESET}"
-    echo -e "${LIGHT_ORANGE}         ╚═══╝  ╚═╝╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝${RESET}"
-    echo ""
-    echo -e "${ORANGE}        ██████╗██╗      █████╗ ██╗   ██╗██████╗ ███████╗${RESET}"
-    echo -e "${ORANGE}       ██╔════╝██║     ██╔══██╗██║   ██║██╔══██╗██╔════╝${RESET}"
-    echo -e "${DARK_ORANGE}       ██║     ██║     ███████║██║   ██║██║  ██║█████╗  ${RESET}"
-    echo -e "${DARK_ORANGE}       ██║     ██║     ██╔══██║██║   ██║██║  ██║██╔══╝  ${RESET}"
-    echo -e "${LIGHT_ORANGE}       ╚██████╗███████╗██║  ██║╚██████╔╝██████╔╝███████╗${RESET}"
-    echo -e "${LIGHT_ORANGE}        ╚═════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝${RESET}"
+    echo -e "        \033[2mtix\033[0m\033[1marena\033[0m \033[38;2;236;72;153mlens\033[0m"
     echo ""
     echo -e "${GRAY}       ───────────────────────────────────────────${RESET}"
-    echo -e "${WHITE}      Let Claude see the world through your eyes${RESET}"
+    echo -e "${WHITE}      TixArena events and places, in your glasses${RESET}"
     echo -e "${GRAY}       ───────────────────────────────────────────${RESET}"
     echo ""
-    echo -e "${DIM}            Built by ${LIGHT_ORANGE}@mrdulasolutions${RESET}"
-    echo -e "${DIM}            ${CYAN}github.com/mrdulasolutions${RESET}"
+    echo -e "${DIM}        Based on VisionClaude by @mrdulasolutions (MIT)${RESET}"
     echo ""
-    echo -e "${DIM}        This project is not affiliated with, endorsed${RESET}"
-    echo -e "${DIM}        by, or officially connected to Anthropic, PBC${RESET}"
-    echo -e "${DIM}        or Meta Platforms, Inc. Claude is a trademark${RESET}"
-    echo -e "${DIM}        of Anthropic. Meta and Ray-Ban are trademarks${RESET}"
-    echo -e "${DIM}        of Meta Platforms, Inc.${RESET}"
+    echo -e "${DIM}        Not affiliated with Anthropic, PBC or Meta Platforms, Inc.${RESET}"
+    echo -e "${DIM}        Claude is a trademark of Anthropic. Meta and Ray-Ban are${RESET}"
+    echo -e "${DIM}        trademarks of Meta Platforms, Inc.${RESET}"
     echo ""
 }
 
@@ -106,7 +91,7 @@ show_welcome() {
     echo -e "     ${DIM}Direct integration with your Claude Code / Cowork session${RESET}"
     echo -e "     ${DIM}ALL your MCP tools + skills available through voice${RESET}"
     echo ""
-    echo -e "  ${WHITE}2.${RESET} ${LIGHT_ORANGE}VisionClaude iOS App${RESET} ${DIM}(Swift — runs on your iPhone)${RESET}"
+    echo -e "  ${WHITE}2.${RESET} ${LIGHT_ORANGE}TixArena Lens iOS App${RESET} ${DIM}(Swift — runs on your iPhone)${RESET}"
     echo -e "     ${DIM}iPhone camera (1080p) or Meta Ray-Ban glasses (720p) → Claude${RESET}"
     echo -e "     ${DIM}9 Quick Modes + QR/barcode scanning + custom modes${RESET}"
     echo ""
@@ -296,7 +281,7 @@ configure_api_key() {
 
     # Prompt for key
     if [[ -z "$api_key" ]]; then
-        echo -e "  ${WHITE}You need an Anthropic API key to use VisionClaude.${RESET}"
+        echo -e "  ${WHITE}You need an Anthropic API key to use TixArena Lens.${RESET}"
         echo -e "  ${DIM}Get one at: ${CYAN}https://console.anthropic.com/settings/keys${RESET}"
         echo ""
         api_key=$(prompt_secret "Enter your Anthropic API key:")
@@ -407,7 +392,7 @@ build_server() {
         local server_count
         server_count=$(python3 -c "import json; d=json.load(open('$mcp_config')); print(len(d.get('mcpServers',{})))" 2>/dev/null || echo "0")
         print_ok "Found Claude Desktop config with ${server_count} MCP server(s)"
-        print_dim "These MCP tools will be available through VisionClaude"
+        print_dim "These MCP tools will be available through TixArena Lens"
     else
         print_warn "No Claude Desktop config found — gateway will work without MCP tools"
         print_dim "MCP servers can be added later via Claude Desktop settings"
@@ -422,7 +407,7 @@ build_server() {
     echo -e "  ${ORANGE}║${RESET}  ${WHITE}Adding MCP Servers (Tools for Claude)${RESET}              ${ORANGE}║${RESET}"
     echo -e "  ${ORANGE}╚═══════════════════════════════════════════════════════╝${RESET}"
     echo ""
-    echo -e "  ${WHITE}VisionClaude supports local and remote MCP servers.${RESET}"
+    echo -e "  ${WHITE}TixArena Lens supports local and remote MCP servers.${RESET}"
     echo -e "  ${DIM}Edit: ~/Library/Application Support/Claude/claude_desktop_config.json${RESET}"
     echo ""
     echo -e "  ${LIGHT_ORANGE}Local server${RESET} ${DIM}(runs a command on your Mac):${RESET}"
@@ -566,13 +551,13 @@ build_ios() {
         echo -e "  ${WHITE}Step 8:${RESET} Create a new app → select \"Wearables\""
         echo -e "  ${WHITE}Step 9:${RESET} In App Configuration → iOS → Add app details:"
         echo -e "         ${DIM}• Team ID: your Apple Developer Team ID${RESET}"
-        echo -e "         ${DIM}• Bundle ID: ${LIGHT_ORANGE}com.claudevision.app${RESET}"
+        echo -e "         ${DIM}• Bundle ID: ${LIGHT_ORANGE}com.tixarena.lens${RESET}"
         echo -e "         ${DIM}• Universal link: leave blank${RESET}"
         echo -e "  ${WHITE}Step 10:${RESET} Create a version and assign to a release channel"
         echo ""
-        echo -e "  ${WHITE}In VisionClaude:${RESET}"
+        echo -e "  ${WHITE}In TixArena Lens:${RESET}"
         echo ""
-        echo -e "  ${WHITE}Step 11:${RESET} Open VisionClaude → Settings → ${LIGHT_ORANGE}Connect Glasses via Meta AI${RESET}"
+        echo -e "  ${WHITE}Step 11:${RESET} Open TixArena Lens → Settings → ${LIGHT_ORANGE}Connect Glasses via Meta AI${RESET}"
         echo -e "  ${WHITE}Step 12:${RESET} Approve the connection in Meta AI when prompted"
         echo -e "  ${WHITE}Step 13:${RESET} Switch camera source to ${LIGHT_ORANGE}Meta Ray-Ban${RESET}"
         echo -e "         ${DIM}You should see the live video feed from your glasses${RESET}"
@@ -591,7 +576,7 @@ build_ios() {
         echo ""
         echo -e "     ${DIM}By enabling Meta integrations, including through this SDK,${RESET}"
         echo -e "     ${DIM}Meta may collect information about how users' Meta devices${RESET}"
-        echo -e "     ${DIM}communicate with your app. VisionClaude opts out of analytics${RESET}"
+        echo -e "     ${DIM}communicate with your app. TixArena Lens opts out of analytics${RESET}"
         echo -e "     ${DIM}by default via Info.plist (MWDAT → Analytics → OptOut = YES).${RESET}"
         echo ""
     fi
@@ -662,26 +647,26 @@ setup_channel_mode() {
     local mcp_json="$SCRIPT_DIR/../.mcp.json"
 
     if [[ -f "$mcp_json" ]]; then
-        print_dim ".mcp.json already exists — checking for visionclaude entry"
-        if grep -q "visionclaude" "$mcp_json" 2>/dev/null; then
-            print_ok "VisionClaude already configured in .mcp.json"
+        print_dim ".mcp.json already exists — checking for tixarena-lens entry"
+        if grep -q "tixarena-lens" "$mcp_json" 2>/dev/null; then
+            print_ok "TixArena Lens already configured in .mcp.json"
         else
-            print_warn ".mcp.json exists but doesn't have visionclaude — add it manually"
+            print_warn ".mcp.json exists but doesn't have tixarena-lens — add it manually"
             echo -e "    ${DIM}Add this to your .mcp.json mcpServers:${RESET}"
-            echo -e "    ${CYAN}\"visionclaude\": { \"command\": \"bun\", \"args\": [\"run\", \"$channel_path\"] }${RESET}"
+            echo -e "    ${CYAN}\"tixarena-lens\": { \"command\": \"bun\", \"args\": [\"run\", \"$channel_path\"] }${RESET}"
         fi
     else
         cat > "$mcp_json" << MCPEOF
 {
   "mcpServers": {
-    "visionclaude": {
+    "tixarena-lens": {
       "command": "bun",
       "args": ["run", "$channel_path"]
     }
   }
 }
 MCPEOF
-        print_ok "Created .mcp.json with VisionClaude channel"
+        print_ok "Created .mcp.json with TixArena Lens channel"
     fi
 
     echo ""
@@ -690,7 +675,7 @@ MCPEOF
     echo -e "  ${WHITE}How to connect your phone:${RESET}"
     echo ""
     echo -e "  ${LIGHT_ORANGE}1.${RESET} Start Claude Code with the channel:"
-    echo -e "     ${CYAN}claude --dangerously-load-development-channels \"server:visionclaude\"${RESET}"
+    echo -e "     ${CYAN}claude --dangerously-load-development-channels \"server:tixarena-lens\"${RESET}"
     echo ""
     echo -e "  ${LIGHT_ORANGE}2.${RESET} Dashboard opens at ${CYAN}http://localhost:18790${RESET}"
     echo -e "     ${DIM}Shows your Token, Mac IP, and copy buttons${RESET}"
@@ -716,7 +701,7 @@ show_summary() {
     hostname=$(scutil --get LocalHostName 2>/dev/null || hostname -s)
 
     echo -e "  ${GREEN}╔═══════════════════════════════════════════════════════╗${RESET}"
-    echo -e "  ${GREEN}║${RESET}  ${WHITE}VisionClaude is ready to go!${RESET}                         ${GREEN}║${RESET}"
+    echo -e "  ${GREEN}║${RESET}  ${WHITE}TixArena Lens is ready to go!${RESET}                         ${GREEN}║${RESET}"
     echo -e "  ${GREEN}╚═══════════════════════════════════════════════════════╝${RESET}"
     echo ""
     echo -e "  ${GRAY}─────────────────────────────────────────────────────────${RESET}"
@@ -725,7 +710,7 @@ show_summary() {
     echo -e "  ${DIM}  ALL your MCP tools + skills available through voice${RESET}"
     echo ""
     echo -e "  ${WHITE}1. Start the channel:${RESET}"
-    echo -e "    ${CYAN}claude --dangerously-load-development-channels \"server:visionclaude\"${RESET}"
+    echo -e "    ${CYAN}claude --dangerously-load-development-channels \"server:tixarena-lens\"${RESET}"
     echo ""
     echo -e "  ${WHITE}2. Dashboard opens automatically at:${RESET}"
     echo -e "    ${CYAN}http://localhost:18790${RESET}"
@@ -737,10 +722,10 @@ show_summary() {
     echo -e "    ${DIM}Every other tool still asks you first. Never use bypass mode with a camera:${RESET}"
     echo -e "    ${DIM}text Claude sees in the world could steer it.${RESET}"
     echo ""
-    echo -e "  ${WHITE}5. Use it only on a Wi-Fi you trust${RESET} ${DIM}(or set VISIONCLAUDE_BIND to your Tailscale IP).${RESET}"
+    echo -e "  ${WHITE}5. Use it only on a Wi-Fi you trust${RESET} ${DIM}(or set TIXARENA_LENS_BIND to your Tailscale IP).${RESET}"
     echo ""
     echo -e "  ${DIM}  Note: Requires .mcp.json in your project directory with the${RESET}"
-    echo -e "  ${DIM}  visionclaude MCP server configured. See README for details.${RESET}"
+    echo -e "  ${DIM}  tixarena-lens MCP server configured. See README for details.${RESET}"
     echo ""
     echo -e "  ${GRAY}─────────────────────────────────────────────────────────${RESET}"
     echo -e "  ${ORANGE}🌐 GATEWAY MODE (Standalone alternative)${RESET}"
@@ -783,7 +768,7 @@ show_summary() {
     echo -e "    ${DIM}• Custom modes with your own system prompts${RESET}"
     echo ""
     echo -e "  ${GRAY}─────────────────────────────────────────────────────────${RESET}"
-    echo -e "  ${DIM}  Built by ${LIGHT_ORANGE}@mrdulasolutions${RESET}  ${DIM}•${RESET}  ${DIM}${CYAN}github.com/mrdulasolutions/visionclaude${RESET}"
+    echo -e "  ${DIM}  by ${LIGHT_ORANGE}TixArena${RESET} · based on VisionClaude (MIT)  ${DIM}•${RESET}  ${DIM}${CYAN}github.com/tixarena/tixarena-lens${RESET}"
     echo -e "  ${DIM}  Not affiliated with or endorsed by Anthropic, Meta, or ElevenLabs.${RESET}"
     echo -e "  ${GRAY}─────────────────────────────────────────────────────────${RESET}"
     echo ""
@@ -792,17 +777,17 @@ show_summary() {
     echo -e "  ${ORANGE}▸ Ready to launch?${RESET}"
     echo ""
 
-    if command -v claude &>/dev/null && [[ -f "$SCRIPT_DIR/../.mcp.json" ]] && grep -q "visionclaude" "$SCRIPT_DIR/../.mcp.json" 2>/dev/null; then
+    if command -v claude &>/dev/null && [[ -f "$SCRIPT_DIR/../.mcp.json" ]] && grep -q "tixarena-lens" "$SCRIPT_DIR/../.mcp.json" 2>/dev/null; then
         # Channel Mode available
         if prompt_confirm "Launch Channel Mode now? (opens dashboard + Claude Code)"; then
             echo ""
-            print_info "Starting VisionClaude channel..."
+            print_info "Starting TixArena Lens channel..."
             echo -e "  ${DIM}Dashboard will open at ${CYAN}http://localhost:18790${RESET}"
             echo -e "  ${DIM}Copy Token + IP → paste into iOS app → Connect${RESET}"
             echo -e "  ${DIM}Press Ctrl+C to stop.${RESET}"
             echo ""
             cd "$SCRIPT_DIR/.."
-            exec claude --dangerously-load-development-channels "server:visionclaude"
+            exec claude --dangerously-load-development-channels "server:tixarena-lens"
         fi
     fi
 
@@ -810,7 +795,7 @@ show_summary() {
         # Gateway Mode available
         if prompt_confirm "Launch Gateway Mode now?"; then
             echo ""
-            print_info "Starting VisionClaude gateway server..."
+            print_info "Starting TixArena Lens gateway server..."
             echo -e "  ${DIM}Press Ctrl+C to stop.${RESET}"
             echo ""
             cd "$SCRIPT_DIR/server"
@@ -819,9 +804,9 @@ show_summary() {
     fi
 
     echo ""
-    echo -e "  ${DIM}You can start VisionClaude anytime with:${RESET}"
+    echo -e "  ${DIM}You can start TixArena Lens anytime with:${RESET}"
     if command -v claude &>/dev/null; then
-        echo -e "    ${CYAN}cd \"$(cd "$SCRIPT_DIR/.." && pwd)\" && claude --dangerously-load-development-channels \"server:visionclaude\"${RESET}"
+        echo -e "    ${CYAN}cd \"$(cd "$SCRIPT_DIR/.." && pwd)\" && claude --dangerously-load-development-channels \"server:tixarena-lens\"${RESET}"
     else
         echo -e "    ${CYAN}cd \"$SCRIPT_DIR/server\" && npm start${RESET}"
     fi
@@ -840,7 +825,7 @@ RESET='\033[0m'
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo ""
-echo -e "${ORANGE}  ▸ Starting VisionClaude Gateway...${RESET}"
+echo -e "${ORANGE}  ▸ Starting TixArena Lens Gateway...${RESET}"
 echo ""
 
 cd "$SCRIPT_DIR/server"

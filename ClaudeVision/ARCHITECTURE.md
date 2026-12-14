@@ -1,4 +1,4 @@
-# VisionClaw → VisionClaude Architecture Plan
+# VisionClaw → TixArena Lens Architecture Plan
 
 ## Overview
 
@@ -9,7 +9,7 @@ Meta Ray-Ban Glasses (or phone camera)
        |
        | video frames + mic audio
        v
-iOS App (VisionClaude)
+iOS App (TixArena Lens)
        |
        | Local STT (Apple Speech) converts audio → text
        | JPEG frames (~1fps) captured from camera

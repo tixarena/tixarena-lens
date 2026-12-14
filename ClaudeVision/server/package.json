@@ -1,7 +1,7 @@
 {
   "name": "claude-gateway",
   "version": "1.0.0",
-  "description": "VisionClaude Gateway Server \u2014 bridges iOS app to Claude API with MCP tool routing",
+  "description": "TixArena Lens Gateway Server \u2014 bridges iOS app to Claude API with MCP tool routing",
   "type": "module",
   "scripts": {
     "build": "tsc",

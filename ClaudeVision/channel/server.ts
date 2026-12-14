@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * VisionClaude Channel for Claude Code.
+ * TixArena Lens Channel for Claude Code.
  *
  * Bridges an iOS app (camera + voice + Meta Ray-Ban glasses) into a running
  * Claude Code session via the MCP channel contract. Messages from the phone
@@ -28,13 +28,13 @@ import { randomBytes, timingSafeEqual } from 'crypto'
 import type { ServerWebSocket } from 'bun'
 
 // ── Config ──────────────────────────────────────────────────────────────────
-const PORT = Number(process.env.VISIONCLAUDE_PORT ?? 18790)
+const PORT = Number(process.env.TIXARENA_LENS_PORT ?? 18790)
 // Interface to listen on. 0.0.0.0 = whole LAN. For more safety set it to your
 // Tailscale IP (100.x.y.z) so only your own devices can reach the channel.
-const BIND_HOST = process.env.VISIONCLAUDE_BIND ?? '0.0.0.0'
+const BIND_HOST = process.env.TIXARENA_LENS_BIND ?? '0.0.0.0'
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024
 const TTS_MAX_AGE_MS = 60 * 60 * 1000 // delete generated voice replies after 1 hour
-const STATE_DIR = join(homedir(), '.claude', 'channels', 'visionclaude')
+const STATE_DIR = join(homedir(), '.claude', 'channels', 'tixarena-lens')
 const INBOX_DIR = join(STATE_DIR, 'inbox')    // images from phone
 const OUTBOX_DIR = join(STATE_DIR, 'outbox')  // files from Claude
 const ENV_FILE = join(STATE_DIR, '.env')
@@ -65,11 +65,11 @@ function loadOrCreateToken(): string {
   writeFileSync(tokenFile, token, { mode: 0o600 })
   return token
 }
-if (process.env.VISIONCLAUDE_TOKEN !== undefined && process.env.VISIONCLAUDE_TOKEN.length < 24) {
-  process.stderr.write('[visionclaude] VISIONCLAUDE_TOKEN is too short (minimum 24 characters). Refusing to start.\n')
+if (process.env.TIXARENA_LENS_TOKEN !== undefined && process.env.TIXARENA_LENS_TOKEN.length < 24) {
+  process.stderr.write('[tixarena-lens] TIXARENA_LENS_TOKEN is too short (minimum 24 characters). Refusing to start.\n')
   process.exit(1)
 }
-const CHANNEL_TOKEN = process.env.VISIONCLAUDE_TOKEN ?? loadOrCreateToken()
+const CHANNEL_TOKEN = process.env.TIXARENA_LENS_TOKEN ?? loadOrCreateToken()
 
 function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(a)
@@ -152,7 +152,7 @@ function broadcast(m: WireOut) {
 }
 
 function log(msg: string) {
-  process.stderr.write(`[visionclaude] ${msg}\n`)
+  process.stderr.write(`[tixarena-lens] ${msg}\n`)
 }
 
 // ── ElevenLabs TTS ──────────────────────────────────────────────────────────
@@ -207,16 +207,16 @@ const TTS_FILE_RE = /^tts-[a-f0-9]{24}\.mp3$/
 
 // ── MCP Channel Server ──────────────────────────────────────────────────────
 const mcp = new Server(
-  { name: 'visionclaude', version: '1.0.0' },
+  { name: 'tixarena-lens', version: '1.0.0' },
   {
     capabilities: {
       tools: {},
       experimental: { 'claude/channel': {} },
     },
     instructions: [
-      'VisionClaude bridges an iOS app with camera, voice, and Meta Ray-Ban glasses.',
+      'TixArena Lens bridges an iOS app with camera, voice, and Meta Ray-Ban glasses.',
       '',
-      'Messages arrive as <channel source="visionclaude" ...>.',
+      'Messages arrive as <channel source="tixarena-lens" ...>.',
       'If the tag has a file_path attribute, Read that file — it is an image from the phone camera or glasses.',
       '',
       'IMPORTANT VISION INSTRUCTIONS:',
@@ -246,7 +246,7 @@ mcp.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
       name: 'reply',
-      description: 'Send a text reply to the VisionClaude iOS app. If ElevenLabs is configured, TTS audio is generated automatically.',
+      description: 'Send a text reply to the TixArena Lens iOS app. If ElevenLabs is configured, TTS audio is generated automatically.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -344,7 +344,7 @@ function mime(ext: string) {
 
 Bun.serve({
   port: PORT,
-  hostname: BIND_HOST,  // 0.0.0.0 = LAN; set VISIONCLAUDE_BIND to your Tailscale IP to restrict
+  hostname: BIND_HOST,  // 0.0.0.0 = LAN; set TIXARENA_LENS_BIND to your Tailscale IP to restrict
   maxRequestBodySize: MAX_IMAGE_BYTES + 1024 * 1024,
   async fetch(req, server) {
     const url = new URL(req.url)
@@ -548,10 +548,10 @@ Bun.serve({
 
 if (BIND_HOST === '0.0.0.0') {
   log('⚠️  Listening on the whole network (0.0.0.0). Use only on a Wi-Fi you trust,')
-  log('   or set VISIONCLAUDE_BIND to your Tailscale IP.')
+  log('   or set TIXARENA_LENS_BIND to your Tailscale IP.')
 }
 
-log(`🚀 VisionClaude channel running on http://${BIND_HOST}:${PORT}`)
+log(`🚀 TixArena Lens channel running on http://${BIND_HOST}:${PORT}`)
 log(`   WebSocket: ws://localhost:${PORT}/ws`)
 log(`   Health:    http://localhost:${PORT}/health`)
 log(`   Upload:    POST http://localhost:${PORT}/upload`)

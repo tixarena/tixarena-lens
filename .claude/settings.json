@@ -1,9 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "mcp__visionclaude__reply",
-      "mcp__visionclaude__edit_message",
-      "Read(~/.claude/channels/visionclaude/inbox/**)"
+      "mcp__tixarena-lens__reply",
+      "mcp__tixarena-lens__edit_message",
+      "Read(~/.claude/channels/tixarena-lens/inbox/**)"
     ],
     "disableBypassPermissionsMode": "disable"
   }

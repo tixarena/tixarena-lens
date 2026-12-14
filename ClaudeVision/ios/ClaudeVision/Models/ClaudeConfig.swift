@@ -72,7 +72,7 @@ struct ClaudeConfig: Codable {
 
 /// Minimal Keychain wrapper for the app's secrets (this device only, never synced).
 enum KeychainStore {
-    private static let service = "com.claudevision.app.secrets"
+    private static let service = "com.tixarena.lens.secrets"
 
     static func set(_ value: String, for key: String) {
         let base: [String: Any] = [
