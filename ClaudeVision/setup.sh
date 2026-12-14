@@ -556,7 +556,7 @@ build_ios() {
         # The Meta IDs are written only into your local copy of Info.plist.
         # They are never committed: the repository is public.
         local plist="$SCRIPT_DIR/ios/ClaudeVision/Info.plist"
-        if [[ -f "$plist" ]] && prompt_confirm "Enter the Meta App ID and Client Token now?"; then
+        if [[ -f "$plist" ]] && prompt_confirm "Enter the Meta App ID and Client Token now? (skip while testing with Developer Mode)"; then
             echo -ne "  ${LIGHT_ORANGE}▸${RESET} MetaAppID (numbers only): "
             read -r meta_app_id
             echo -ne "  ${LIGHT_ORANGE}▸${RESET} ClientToken (AR|...|...): "
